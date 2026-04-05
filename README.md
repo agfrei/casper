@@ -2,6 +2,14 @@
 
 Automatically enhances recipes by analyzing and applying community-tested modifications from AllRecipes.com. Uses LLM processing to extract meaningful recipe tweaks and apply them with full citation tracking.
 
+## Assessment Deliverables
+
+- **[ANALYSIS.md](./ANALYSIS.md)** — comprehensive document covering the problem analysis, solutions implemented, technical decisions, remaining tasks, and open discussions for the team. This is the primary written deliverable for the assessment.
+
+- **[coding-agent-session.md](./coding-agent-session.md)** — full transcript of the AI coding agent session used during this assessment, as required by the agent trajectory deliverable.
+
+---
+
 ## Installation
 
 This project uses [`uv`](https://docs.astral.sh/uv/) for fast, reliable Python package management.
