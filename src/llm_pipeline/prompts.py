@@ -29,11 +29,11 @@ Edit operations:
 Be precise with text matching - use the exact text from the original recipe when possible."""
 
 EXTRACTION_PROMPT = """Original Recipe:
-Title: {title}
-Ingredients: {ingredients}
-Instructions: {instructions}
+Title: {{title}}
+Ingredients: {{ingredients}}
+Instructions: {{instructions}}
 
-User Review: "{review_text}"
+User Review: "{{review_text}}"
 
 Extract the recipe modifications from this review. The user has made changes to improve the recipe.
 
@@ -50,7 +50,7 @@ Output a JSON object with this structure:
             "reasoning": "Brief explanation of why this specific edit improves the recipe"
         }}
     ]
-}
+}}
 
 Focus on concrete changes the user actually made, not general suggestions."""
 

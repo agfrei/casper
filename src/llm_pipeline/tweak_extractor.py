@@ -15,13 +15,13 @@ from openai import OpenAI
 from pydantic import ValidationError
 
 from .models import ModificationObject, Recipe, Review
-from .prompts import build_simple_prompt
+from .prompts import build_few_shot_prompt
 
 
 class TweakExtractor:
     """Extracts structured modifications from review text using LLM processing."""
 
-    def __init__(self, api_key: Optional[str] = None, model: str = "gpt-3.5-turbo"):
+    def __init__(self, api_key: Optional[str] = None, model: str = "gpt-4o-mini"):
         """
         Initialize the TweakExtractor.
 
@@ -55,7 +55,7 @@ class TweakExtractor:
             return None
 
         # Build the prompt - use simple prompt to avoid format string issues
-        prompt = build_simple_prompt(
+        prompt = build_few_shot_prompt(
             review.text, recipe.title, recipe.ingredients, recipe.instructions
         )
 
