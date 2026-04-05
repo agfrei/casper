@@ -226,19 +226,3 @@ Specific Instructions:
 - Explain briefly why each change would improve the recipe
 
 """
-
-# Output a JSON object with this structure:
-# {{
-#     "edits": [
-#         {{
-#             "target": "ingredients|instructions",
-#             "operation": "replace|add_after|remove",
-#             "find": "exact text to find",
-#             "replace": "replacement text (for replace operations)",
-#             "add": "text to add (for add_after operations)",
-#             "modification_type": "quantity_adjustment|ingredient_substitution|technique_change|addition|removal",
-#             "reasoning": "Brief explanation of why this specific edit improves the recipe"
-#         }}
-#     ]
-# }}
-

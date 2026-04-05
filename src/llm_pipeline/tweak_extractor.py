@@ -15,7 +15,7 @@ from openai import OpenAI
 from pydantic import ValidationError
 
 from .models import ModificationObject, Recipe, Review
-from .prompts import build_few_shot_prompt, build_simple_prompt
+from .prompts import build_simple_prompt
 
 
 class TweakExtractor:
@@ -55,7 +55,6 @@ class TweakExtractor:
             return None
 
         # Build the prompt - use simple prompt to avoid format string issues
-        # prompt = build_few_shot_prompt(
         prompt = build_simple_prompt(
             review.text, recipe.title, recipe.ingredients, recipe.instructions
         )
@@ -133,7 +132,7 @@ class TweakExtractor:
             return None, None
 
         # Select one random review
-        selected_review = modification_reviews[1]  # random.choice(modification_reviews)
+        selected_review = random.choice(modification_reviews)
         logger.info(f"Selected review: {selected_review.text[:100]}...")
 
         modification = self.extract_modification(selected_review, recipe)
