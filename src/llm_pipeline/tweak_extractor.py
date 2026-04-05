@@ -15,7 +15,7 @@ from openai import OpenAI
 from pydantic import ValidationError
 
 from .models import ModificationObject, Recipe, Review
-from .prompts import build_few_shot_prompt
+from .prompts import build_few_shot_prompt, build_simple_prompt
 
 
 class TweakExtractor:
@@ -55,7 +55,8 @@ class TweakExtractor:
             return None
 
         # Build the prompt - use simple prompt to avoid format string issues
-        prompt = build_few_shot_prompt(
+        # prompt = build_few_shot_prompt(
+        prompt = build_simple_prompt(
             review.text, recipe.title, recipe.ingredients, recipe.instructions
         )
 
@@ -65,10 +66,11 @@ class TweakExtractor:
 
         for attempt in range(max_retries + 1):
             try:
-                response = self.client.chat.completions.create(
+
+                response = self.client.chat.completions.parse(
                     model=self.model,
                     messages=[{"role": "user", "content": prompt}],
-                    response_format={"type": "json_object"},
+                    response_format=ModificationObject,
                     temperature=0.1,  # Low temperature for consistent extractions
                     max_tokens=1000,
                 )
@@ -81,10 +83,9 @@ class TweakExtractor:
                     logger.warning(f"Attempt {attempt + 1}: Empty response from LLM")
                     continue
 
-                # Parse and validate the JSON response
-                modification_data = json.loads(raw_output)
-                modification = ModificationObject(**modification_data)
-
+                # Get parsed and validated response
+                modification = response.choices[0].message.parsed
+                
                 logger.info(
                     f"Successfully extracted modification with {len(modification.edits)} edits"
                 )
@@ -99,7 +100,7 @@ class TweakExtractor:
                 logger.warning(f"Attempt {attempt + 1}: Validation error: {e}")
                 if attempt == max_retries:
                     logger.error(
-                        f"Max retries reached. Invalid data: {modification_data}"
+                        f"Max retries reached. Invalid data: {raw_output}"
                     )
 
             except Exception as e:
@@ -132,7 +133,7 @@ class TweakExtractor:
             return None, None
 
         # Select one random review
-        selected_review = random.choice(modification_reviews)
+        selected_review = modification_reviews[1]  # random.choice(modification_reviews)
         logger.info(f"Selected review: {selected_review.text[:100]}...")
 
         modification = self.extract_modification(selected_review, recipe)

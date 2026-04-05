@@ -215,19 +215,30 @@ User Review: "{review_text}"
 
 Extract the recipe modifications from this review. The user has made changes to improve the recipe.
 
-Output a JSON object with this structure:
-{{
-    "edits": [
-        {{
-            "target": "ingredients|instructions",
-            "operation": "replace|add_after|remove",
-            "find": "exact text to find",
-            "replace": "replacement text (for replace operations)",
-            "add": "text to add (for add_after operations)",
-            "modification_type": "quantity_adjustment|ingredient_substitution|technique_change|addition|removal",
-            "reasoning": "Brief explanation of why this specific edit improves the recipe"
-        }}
-    ]
-}}
+Focus on concrete changes the user actually made, not general suggestions.
 
-Focus on concrete changes the user actually made, not general suggestions."""
+Specific Instructions:
+- Identify specific ingredient substitutions, quantity changes, technique alterations
+- Identify additions or removals of ingredients or steps
+- For each change, specify the exact text to find and replace/add/remove
+- For the texto to find, return the entire row exactly as it appears in the original recipe, never part of it.
+- Classify each modification into one of available types, always following the schema strictly.
+- Explain briefly why each change would improve the recipe
+
+"""
+
+# Output a JSON object with this structure:
+# {{
+#     "edits": [
+#         {{
+#             "target": "ingredients|instructions",
+#             "operation": "replace|add_after|remove",
+#             "find": "exact text to find",
+#             "replace": "replacement text (for replace operations)",
+#             "add": "text to add (for add_after operations)",
+#             "modification_type": "quantity_adjustment|ingredient_substitution|technique_change|addition|removal",
+#             "reasoning": "Brief explanation of why this specific edit improves the recipe"
+#         }}
+#     ]
+# }}
+

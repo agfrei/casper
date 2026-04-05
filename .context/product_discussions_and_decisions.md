@@ -68,3 +68,9 @@ Proposal:
   - Regression testing when prompts change
   - Controlled experiments (e.g. few-shot vs zero-shot, GPT-3.5 vs GPT-4o-mini)
   - Quantitative evidence for prompt strategy decisions (see topic #3)
+
+---
+
+## 7. Prompt should return the target section alongside the `find` text
+
+Currently the LLM returns `find` and `target` as separate fields, but `RecipeModifier.apply_edit` searches across the full ingredients or instructions list independently. If the prompt explicitly returned which section (`ingredients`/`instructions`) a `find` text belongs to, the modifier could scope its fuzzy search to only that section — reducing the chance of a false match when similar text appears in both.
