@@ -154,7 +154,7 @@ class LLMAnalysisPipeline:
                 return None
 
             logger.info(
-                f"Successfully extracted {modification.modification_type} modification"
+                f"Successfully extracted modification with {len(modification.edits)} edits "
             )
 
             # Step 2: Apply modification to recipe

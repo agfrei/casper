@@ -89,6 +89,16 @@ class RecipeModifier:
             if match and index is not None:
                 original_text = modified_content[index]
                 new_text = original_text.replace(edit.find, edit.replace or "")
+
+                # Fallback: if exact replace didn't change anything (LLM find text
+                # didn't match verbatim), substitute the entire matched line
+                if new_text == original_text:
+                    logger.warning(
+                        f"Exact match for '{edit.find}' not found in matched line, "
+                        f"falling back to full line substitution"
+                    )
+                    new_text = edit.replace or ""
+
                 modified_content[index] = new_text
 
                 change_records.append(ChangeRecord(
@@ -155,7 +165,7 @@ class RecipeModifier:
         Returns:
             Tuple of (modified_recipe, all_change_records)
         """
-        logger.info(f"Applying {modification.modification_type} with {len(modification.edits)} edits")
+        logger.info(f"Applying modification with {len(modification.edits)} edits")
 
         # Deep copy the recipe
         modified_recipe = Recipe(

@@ -27,20 +27,18 @@ class ModificationEdit(BaseModel):
     add: Optional[str] = Field(
         default=None, description="Text to add (required for add_after operations)"
     )
-
-
-class ModificationObject(BaseModel):
-    """Structured modification parsed from a review."""
-
     modification_type: Literal[
         "ingredient_substitution",
         "quantity_adjustment",
         "technique_change",
         "addition",
         "removal",
-    ] = Field(description="Category of modification")
+    ] = Field(description="Category of this specific edit")
+    reasoning: str = Field(description="Why this specific edit improves the recipe")
 
-    reasoning: str = Field(description="Why this modification improves the recipe")
+
+class ModificationObject(BaseModel):
+    """Structured modification parsed from a review."""
 
     edits: List[ModificationEdit] = Field(description="List of atomic edits to apply")
 

@@ -86,8 +86,7 @@ class TweakExtractor:
                 modification = ModificationObject(**modification_data)
 
                 logger.info(
-                    f"Successfully extracted {modification.modification_type} "
-                    f"modification with {len(modification.edits)} edits"
+                    f"Successfully extracted modification with {len(modification.edits)} edits"
                 )
                 return modification
 

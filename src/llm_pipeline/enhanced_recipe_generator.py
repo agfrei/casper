@@ -7,6 +7,7 @@ comprehensive enhanced recipe objects.
 """
 
 from datetime import datetime
+from difflib import SequenceMatcher
 from typing import Any, Dict, List
 
 from loguru import logger
@@ -55,6 +56,7 @@ class EnhancedRecipeGenerator:
         modification: ModificationObject,
         source_review: Review,
         change_records: List[ChangeRecord],
+        similarity_ratio: float = 0.6,
     ) -> ModificationApplied:
         """
         Create a ModificationApplied record for attribution.
@@ -67,10 +69,29 @@ class EnhancedRecipeGenerator:
         Returns:
             ModificationApplied with full attribution
         """
+        # Deduplicate modification_types (exact, they're literals)
+        modification_type = ", ".join(
+            sorted(set(edit.modification_type for edit in modification.edits))
+        )
+
+        # Deduplicate reasonings using fuzzy similarity — skip any candidate
+        # that is too similar to one already accepted
+        unique_reasonings: list[str] = []
+        for edit in modification.edits:
+            candidate = edit.reasoning.strip()
+            if not candidate:
+                continue
+            is_duplicate = any(
+                SequenceMatcher(None, candidate.lower(), accepted.lower()).ratio() >= similarity_ratio
+                for accepted in unique_reasonings
+            )
+            if not is_duplicate:
+                unique_reasonings.append(candidate)
+
         return ModificationApplied(
             source_review=self.create_source_review(source_review),
-            modification_type=modification.modification_type,
-            reasoning=modification.reasoning,
+            modification_type=modification_type,
+            reasoning="; ".join(unique_reasonings),
             changes_made=change_records,
         )
 

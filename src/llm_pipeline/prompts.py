@@ -39,15 +39,15 @@ Extract the recipe modifications from this review. The user has made changes to 
 
 Output a JSON object with this structure:
 {{
-    "modification_type": "quantity_adjustment|ingredient_substitution|technique_change|addition|removal",
-    "reasoning": "Brief explanation of why this modification improves the recipe",
     "edits": [
         {{
             "target": "ingredients|instructions",
             "operation": "replace|add_after|remove",
             "find": "exact text to find",
             "replace": "replacement text (for replace operations)",
-            "add": "text to add (for add_after operations)"
+            "add": "text to add (for add_after operations)",
+            "modification_type": "quantity_adjustment|ingredient_substitution|technique_change|addition|removal",
+            "reasoning": "Brief explanation of why this specific edit improves the recipe"
         }}
     ]
 }
@@ -64,20 +64,22 @@ FEW_SHOT_EXAMPLES = [
             "2 eggs",
         ],
         "expected_output": {
-            "modification_type": "quantity_adjustment",
-            "reasoning": "Makes cookies more chewy and flavorful by increasing brown sugar ratio",
             "edits": [
                 {
                     "target": "ingredients",
                     "operation": "replace",
                     "find": "1 cup white sugar",
                     "replace": "0.5 cup white sugar",
+                    "modification_type": "quantity_adjustment",
+                    "reasoning": "Makes cookies more chewy and flavorful by increasing brown sugar ratio",
                 },
                 {
                     "target": "ingredients",
                     "operation": "replace",
                     "find": "1 cup packed brown sugar",
                     "replace": "1.5 cups packed brown sugar",
+                    "modification_type": "quantity_adjustment",
+                    "reasoning": "Makes cookies more chewy and flavorful by increasing brown sugar ratio",
                 },
             ],
         },
@@ -90,19 +92,21 @@ FEW_SHOT_EXAMPLES = [
             "0.5 teaspoon salt",
         ],
         "expected_output": {
-            "modification_type": "addition",
-            "reasoning": "Helps cookies retain shape and prevents spreading during baking",
             "edits": [
                 {
                     "target": "ingredients",
                     "operation": "add_after",
                     "find": "0.5 teaspoon salt",
                     "add": "1 teaspoon cream of tartar",
+                    "modification_type": "addition",
+                    "reasoning": "Helps cookies retain shape and prevents spreading during baking",
                 },
                 {
                     "target": "ingredients",
                     "operation": "remove",
                     "find": "2 teaspoons hot water",
+                    "modification_type": "removal",
+                    "reasoning": "Helps cookies retain shape and prevents spreading during baking",
                 },
             ],
         },
@@ -111,19 +115,21 @@ FEW_SHOT_EXAMPLES = [
         "review": "I used 1 tsp of salt instead of 1/2 tsp and omitted the nuts. Much better flavor without being too salty.",
         "ingredients": ["0.5 teaspoon salt", "1 cup chopped walnuts"],
         "expected_output": {
-            "modification_type": "quantity_adjustment",
-            "reasoning": "Improves flavor balance without making cookies too salty",
             "edits": [
                 {
                     "target": "ingredients",
                     "operation": "replace",
                     "find": "0.5 teaspoon salt",
                     "replace": "1 teaspoon salt",
+                    "modification_type": "quantity_adjustment",
+                    "reasoning": "Improves flavor balance without making cookies too salty",
                 },
                 {
                     "target": "ingredients",
                     "operation": "remove",
                     "find": "1 cup chopped walnuts",
+                    "modification_type": "removal",
+                    "reasoning": "Improves flavor balance without making cookies too salty",
                 },
             ],
         },
@@ -135,20 +141,22 @@ FEW_SHOT_EXAMPLES = [
             "Bake in the preheated oven until edges are nicely browned, about 10 minutes",
         ],
         "expected_output": {
-            "modification_type": "technique_change",
-            "reasoning": "Higher temperature and shorter time creates crispier edges",
             "edits": [
                 {
                     "target": "instructions",
                     "operation": "replace",
                     "find": "350 degrees F",
                     "replace": "375 degrees F",
+                    "modification_type": "technique_change",
+                    "reasoning": "Higher temperature and shorter time creates crispier edges",
                 },
                 {
                     "target": "instructions",
                     "operation": "replace",
                     "find": "about 10 minutes",
                     "replace": "about 8-9 minutes",
+                    "modification_type": "technique_change",
+                    "reasoning": "Higher temperature and shorter time creates crispier edges",
                 },
             ],
         },
@@ -209,15 +217,15 @@ Extract the recipe modifications from this review. The user has made changes to 
 
 Output a JSON object with this structure:
 {{
-    "modification_type": "quantity_adjustment|ingredient_substitution|technique_change|addition|removal",
-    "reasoning": "Brief explanation of why this modification improves the recipe",
     "edits": [
         {{
             "target": "ingredients|instructions",
             "operation": "replace|add_after|remove",
             "find": "exact text to find",
             "replace": "replacement text (for replace operations)",
-            "add": "text to add (for add_after operations)"
+            "add": "text to add (for add_after operations)",
+            "modification_type": "quantity_adjustment|ingredient_substitution|technique_change|addition|removal",
+            "reasoning": "Brief explanation of why this specific edit improves the recipe"
         }}
     ]
 }}
