@@ -44,3 +44,27 @@ In `RecipeModifier.apply_edit`, the fuzzy match finds the best-matching line but
 - The actual line matched by fuzzy search
 
 Not critical since the source review's full text is already stored in `modifications_applied`. Low priority, but worth doing when improving observability.
+
+---
+
+## 5. Improve narrative quality of `reasoning` and `expected_impact` in the output JSON
+
+Currently `modifications_applied.reasoning` and `enhancement_summary.expected_impact` tend to look the same — both are just a join of the per-edit reasoning strings. The output reads poorly and provides no additional value at the summary level.
+
+Suggestions to explore:
+- Use an LLM call to generate a proper human-readable narrative for `expected_impact`, synthesizing all the individual edit reasonings into a coherent summary sentence or two.
+- Ensure `modifications_applied.reasoning` reads as a cohesive explanation of the review's intent, not just a concatenation of fragments.
+
+---
+
+## 6. Build a test set and evaluation harness for the pipeline
+
+We need more than manual spot-checking to validate pipeline correctness, especially when iterating on prompts.
+
+Proposal:
+- Curate a test set of 5+ hand-verified enhanced recipes (correct `ModificationEdit` extractions, correct fuzzy matches, correct output JSON).
+- Use [DeepEval](https://deepeval.com/) to define evaluation metrics and run automated tests against the pipeline output.
+- This enables:
+  - Regression testing when prompts change
+  - Controlled experiments (e.g. few-shot vs zero-shot, GPT-3.5 vs GPT-4o-mini)
+  - Quantitative evidence for prompt strategy decisions (see topic #3)
